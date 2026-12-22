@@ -1,8 +1,10 @@
--- Калькулятор ПДРЕ. Логическая схема PostgreSQL для первой версии.
+-- Калькулятор ПДРЕ. Логическая схема PostgreSQL + PostGIS для первой версии.
 -- Это проектная схема, не миграция Django.
--- Геометрия в MVP не хранится: площадь и длина вводятся как подтверждённые измерения.
+-- В формулу входят подтверждённые площадь и длина.
+-- Контур и трек хранятся рядом и могут предложить эти числа, но не подменяют их молча.
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS postgis;
 
 -- ---------------------------------------------------------------------------
 -- Нормативы
@@ -118,13 +120,21 @@ CREATE TABLE tourist_object (
 CREATE TABLE areal_measure (
     id                  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     object_id           uuid NOT NULL REFERENCES tourist_object(id),
-    area_m2             numeric(14, 2) NOT NULL CHECK (area_m2 > 0),
+    area_m2             numeric(14, 2) NOT NULL CHECK (area_m2 > 0), -- значение для формулы
+    area_source         text NOT NULL CHECK (area_source IN ('passport', 'survey', 'geometry', 'manual')),
+    geom                geometry(MultiPolygon, 4326), -- необязательный контур в WGS 84
+    geom_area_m2        numeric(14, 2) CHECK (geom_area_m2 IS NULL OR geom_area_m2 > 0),
     hours_open          numeric(5, 2) NOT NULL CHECK (hours_open > 0 AND hours_open <= 24),
     avg_stay_hours      numeric(5, 2) NOT NULL CHECK (avg_stay_hours > 0),
     measured_on         date NOT NULL,
-    source_note         text NOT NULL,             -- паспорт объекта, обмер, кадастр
+    source_note         text NOT NULL,             -- паспорт объекта, обмер, кадастр, файл контура
     valid_from          date NOT NULL,
-    valid_to            date
+    valid_to            date,
+    CHECK (geom IS NULL OR NOT ST_IsEmpty(geom)),
+    CHECK (
+        (geom IS NULL AND geom_area_m2 IS NULL)
+        OR (geom IS NOT NULL AND geom_area_m2 IS NOT NULL)
+    )
 );
 
 CREATE TABLE route_profile (
@@ -139,12 +149,20 @@ CREATE TABLE route_segment (
     object_id           uuid NOT NULL REFERENCES tourist_object(id),
     day_index           integer NOT NULL CHECK (day_index >= 1),
     name                text,
-    length_km           numeric(8, 3) NOT NULL CHECK (length_km > 0),
+    length_km           numeric(8, 3) NOT NULL CHECK (length_km > 0), -- значение для формулы
+    length_source       text NOT NULL CHECK (length_source IN ('passport', 'survey', 'geometry', 'manual')),
+    track               geometry(LineString, 4326), -- необязательный трек участка в WGS 84
+    track_length_km     numeric(8, 3) CHECK (track_length_km IS NULL OR track_length_km > 0),
     group_spacing_km    numeric(8, 3) NOT NULL CHECK (group_spacing_km > 0),
     travel_hours        numeric(5, 2) NOT NULL CHECK (travel_hours > 0),
     speed_kmh           numeric(6, 3),             -- обязательно для scheduled и autonomous
     source_note         text NOT NULL,
-    UNIQUE (object_id, day_index)
+    UNIQUE (object_id, day_index),
+    CHECK (track IS NULL OR NOT ST_IsEmpty(track)),
+    CHECK (
+        (track IS NULL AND track_length_km IS NULL)
+        OR (track IS NOT NULL AND track_length_km IS NOT NULL)
+    )
 );
 
 -- ---------------------------------------------------------------------------
@@ -303,3 +321,33 @@ CREATE INDEX idx_object_park ON tourist_object(park_id);
 CREATE INDEX idx_run_park_year ON calculation_run(park_id, calc_year, created_at DESC);
 CREATE INDEX idx_monitoring_park_year ON monitoring_year(park_id, calc_year);
 CREATE INDEX idx_audit_park_time ON audit_event(park_id, created_at DESC);
+CREATE INDEX idx_areal_measure_geom ON areal_measure USING GIST (geom);
+CREATE INDEX idx_route_segment_track ON route_segment USING GIST (track);
+
+-- ST_IsValid нельзя ставить в CHECK: функция STABLE, а CHECK требует IMMUTABLE.
+CREATE FUNCTION enforce_valid_geometry() RETURNS trigger AS $$
+BEGIN
+    IF TG_TABLE_NAME = 'areal_measure' AND NEW.geom IS NOT NULL AND NOT ST_IsValid(NEW.geom) THEN
+        RAISE EXCEPTION 'areal_measure.geom is invalid';
+    END IF;
+    IF TG_TABLE_NAME = 'route_segment' AND NEW.track IS NOT NULL AND NOT ST_IsValid(NEW.track) THEN
+        RAISE EXCEPTION 'route_segment.track is invalid';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_areal_measure_geom_valid
+    BEFORE INSERT OR UPDATE OF geom ON areal_measure
+    FOR EACH ROW EXECUTE FUNCTION enforce_valid_geometry();
+
+CREATE TRIGGER trg_route_segment_track_valid
+    BEFORE INSERT OR UPDATE OF track ON route_segment
+    FOR EACH ROW EXECUTE FUNCTION enforce_valid_geometry();
+
+-- Площадь и длина считаются в метрах, не в градусах.
+-- geometry(4326) хранит контур и трек; измерение идёт через geography.
+-- Пример для приложения:
+--   geom_area_m2    = ST_Area(geom::geography)
+--   track_length_km = ST_Length(track::geography) / 1000
+-- ST_Area(geom) для SRID 4326 даёт квадратные градусы и в расчёт не используется.

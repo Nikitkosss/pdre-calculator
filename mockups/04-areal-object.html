@@ -53,11 +53,20 @@
               <select><option>Лето</option></select>
             </div>
             <div>
-              <label>Площадь, м²</label>
+              <label>Площадь для расчёта, м²</label>
               <input value="900">
             </div>
             <div>
-              <label>Источник измерения</label>
+              <label>Источник площади</label>
+              <select>
+                <option>Паспорт объекта</option>
+                <option>Обмер</option>
+                <option>Геометрия контура</option>
+                <option>Ручной ввод</option>
+              </select>
+            </div>
+            <div class="span-2">
+              <label>Основание</label>
               <input value="Паспорт объекта, обмер 14.05.2025">
             </div>
             <div>
@@ -72,11 +81,24 @@
         </div>
         <div class="stack">
           <div class="card">
+            <h2>Контур площадки</h2>
+            <div class="map-sketch">
+              <div class="shore"></div>
+              <div class="caption">Учебный контур. Площадь в метрах.</div>
+            </div>
+            <p class="help">Файл: tihaya-guba.geojson. Геометрия валидна, SRID 4326.</p>
+            <p>По контуру: <strong>912 м²</strong>. В расчёт подтверждено паспортное значение <strong>900 м²</strong>.</p>
+            <div class="actions">
+              <button class="btn">Оставить 900 м²</button>
+              <button class="btn">Взять 912 м² из геометрии</button>
+            </div>
+          </div>
+          <div class="card">
             <h2>Как система поняла объект</h2>
             <p>Площадной объект в рекреационной зоне. Для лета зональный и сезонный коэффициенты равны 1, поэтому площадь на одного посетителя остаётся 9 м².</p>
             <div class="formula">Au = 9 × 1 × 1 = 9 м²<br>Rf = 10 / 2 = 5<br>BCC за сутки = (900 / 9) × 5 × 1 = 500</div>
           </div>
-          <div class="note">Если объект перенести в заповедную зону, ёмкость станет 0. Делить площадь на нулевую норму система не будет.</div>
+          <div class="note">Если объект перенести в заповедную зону, ёмкость станет 0. Делить площадь на нулевую норму система не будет. Контур можно не загружать: расчёт тогда идёт по подтверждённому обмеру.</div>
         </div>
       </div>
     </main>

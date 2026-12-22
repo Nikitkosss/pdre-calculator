@@ -154,6 +154,8 @@ tr:last-child td { border-bottom: 0; }
   gap: 12px 16px;
 }
 
+.form-grid .span-2 { grid-column: 1 / -1; }
+
 label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 input, select, textarea {
   width: 100%;
@@ -223,6 +225,49 @@ input, select, textarea {
   color: white;
   padding: 8px 16px;
   font-size: 13px;
+}
+
+.map-sketch {
+  height: 168px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, #d7e6ef 0 42%, #e7f0d8 42% 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-sketch .shore {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 58px;
+  height: 54px;
+  background: #f3e2b8;
+  border: 2px solid #1f6b4a;
+  border-radius: 40% 18% 30% 22%;
+}
+
+.map-sketch .trail {
+  position: absolute;
+  left: 28px;
+  right: 36px;
+  top: 78px;
+  height: 4px;
+  background: #1f6b4a;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+}
+
+.map-sketch .caption {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255,253,248,0.88);
+  padding: 2px 6px;
+  border-radius: 6px;
 }
 
 .gallery {
