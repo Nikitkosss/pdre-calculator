@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Обзор парка — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a class="active" href="02-dashboard.html">Обзор</a>
+        <a href="03-objects.html">Туристские объекты</a>
+        <a href="06-park-data.html">Данные года</a>
+        <a href="07-wizard.html">Расчёты</a>
+        <a href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Обзор парка</h1>
+          <p class="lead">Сезон 2026. Последний утверждённый расчёт ещё не закрывает комплект этого года.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="06-park-data.html">Проверить данные</a>
+          <a class="btn primary" href="07-wizard.html">Новый расчёт</a>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card metric">
+          <div class="label">Утверждённая ПДРЕ</div>
+          <div class="value">471</div>
+          <div class="hint">чел./сутки, 12.06.2025</div>
+        </div>
+        <div class="card metric">
+          <div class="label">Следующий обязательный расчёт</div>
+          <div class="value">2030</div>
+          <div class="hint">не реже одного раза в 5 лет</div>
+        </div>
+        <div class="card metric">
+          <div class="label">Объекты в реестре</div>
+          <div class="value">6</div>
+          <div class="hint">4 площадных, 2 маршрута</div>
+        </div>
+        <div class="card metric">
+          <div class="label">Готовность данных 2026</div>
+          <div class="value">7/7</div>
+          <div class="hint">комплект года собран</div>
+        </div>
+      </div>
+
+      <div class="section grid-2">
+        <div class="card">
+          <h2>Готовность данных</h2>
+          <table>
+            <thead>
+              <tr><th>Проверка</th><th>Статус</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Штат на 31.12.2025</td><td><span class="badge ok">есть</span></td></tr>
+              <tr><td>Инфраструктура и план на 3 года</td><td><span class="badge ok">есть</span></td></tr>
+              <tr><td>Опрос посетителей</td><td><span class="badge ok">1 100 анкет</span></td></tr>
+              <tr><td>Мониторинг почвенного покрова</td><td><span class="badge ok">есть</span></td></tr>
+              <tr><td>Разрешения за 3 года</td><td><span class="badge ok">есть</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card stack">
+          <h2>Последние расчёты</h2>
+          <table>
+            <thead>
+              <tr><th>Дата</th><th>Единица</th><th>ПДРЕ</th><th>Статус</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>18.12.2026</td><td>сутки, лето</td><td>—</td><td><span class="badge warn">черновик</span></td></tr>
+              <tr><td>12.06.2025</td><td>сутки, лето</td><td>471</td><td><span class="badge ok">утверждён</span></td></tr>
+              <tr><td>12.06.2025</td><td>сезон</td><td>52 180</td><td><span class="badge ok">утверждён</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note">Утверждённая цифра не меняется, если позже поправить площадь пляжа. Для новой площади нужен новый расчёт.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отчёт — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a href="02-dashboard.html">Обзор</a>
+        <a href="03-objects.html">Туристские объекты</a>
+        <a href="06-park-data.html">Данные года</a>
+        <a href="07-wizard.html">Расчёты</a>
+        <a class="active" href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Отчёт о расчёте ПДРЕ</h1>
+          <p class="lead">Национальный парк «Северный берег». Сутки, лето 2026. Статус: черновик.</p>
+        </div>
+        <div class="actions">
+          <button class="btn">Печать</button>
+          <button class="btn primary">Выгрузить Excel</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div><strong>Методика.</strong> Постановление Правительства РФ от 31.10.2023 № 1811, приказ Минприроды России от 08.12.2025 № 688.</div>
+        <div><strong>Расчёт парка.</strong> 471 человек в сутки. Это расчёт учреждения, не решение уполномоченного органа об установлении ёмкости.</div>
+        <div><strong>Управленческая ёмкость.</strong> MC = 0,60. Штат 40 из 50, инфраструктура 18 из 24.</div>
+      </div>
+
+      <div class="section">
+        <table>
+          <thead>
+            <tr>
+              <th>Объект</th>
+              <th>BCC</th>
+              <th>PCC</th>
+              <th>RCC</th>
+              <th>Основание исходных данных</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Пляж «Тихая губа»</td>
+              <td>500</td>
+              <td>437</td>
+              <td>262</td>
+              <td>Паспорт объекта, обмер 14.05.2025</td>
+            </tr>
+            <tr>
+              <td>Тропа к маяку</td>
+              <td>400</td>
+              <td>349</td>
+              <td>209</td>
+              <td>Паспорт маршрута, 2024</td>
+            </tr>
+            <tr>
+              <td><strong>Итого по парку</strong></td>
+              <td></td>
+              <td></td>
+              <td><strong>471</strong></td>
+              <td>Пересечения потоков проверяет методист</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section card">
+        <h2>Оговорки расчёта</h2>
+        <ul>
+          <li>Итоговые величины округлены вниз до целого человека.</li>
+          <li>Если опрос посетителей не проведён, социальный коэффициент принимается равным 0,9 и это указывается здесь.</li>
+          <li>Утверждение сохраняет снимок входов. Поздняя правка карточки объекта этот отчёт не меняет.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

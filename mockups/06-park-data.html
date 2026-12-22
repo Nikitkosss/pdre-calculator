@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Данные года — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a href="02-dashboard.html">Обзор</a>
+        <a href="03-objects.html">Туристские объекты</a>
+        <a class="active" href="06-park-data.html">Данные года</a>
+        <a href="07-wizard.html">Расчёты</a>
+        <a href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Данные для расчёта 2026</h1>
+          <p class="lead">Коэффициенты считаются из рядов парка. Готовое число без источника в утверждённый расчёт не попадает.</p>
+        </div>
+        <button class="btn primary">Сохранить</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Управленческая ёмкость</h2>
+          <div class="form-grid">
+            <div>
+              <label>Занято штатных единиц на 31.12.2025</label>
+              <input value="40">
+            </div>
+            <div>
+              <label>Предусмотрено штатом</label>
+              <input value="50">
+            </div>
+            <div>
+              <label>Объектов инфраструктуры есть</label>
+              <input value="18">
+            </div>
+            <div>
+              <label>Нужно в горизонте 3 лет</label>
+              <input value="24">
+            </div>
+          </div>
+          <p class="help">MC = (40 / 50) × (18 / 24) = 0,60</p>
+        </div>
+        <div class="card">
+          <h2>Опрос посетителей</h2>
+          <div class="form-grid">
+            <div>
+              <label>Посетителей за 2025 год</label>
+              <input value="18400">
+            </div>
+            <div>
+              <label>Опрошено</label>
+              <input value="1100">
+            </div>
+          </div>
+          <div class="help" style="margin-top:12px">При потоке больше 10 000 человек достаточно 1 000 анкет. Выборка собрана, социальный коэффициент считается по ответам.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Экологические факторы</h2>
+        <table>
+          <thead>
+            <tr><th>Фактор</th><th>Учитывать</th><th>Данные</th><th>Как посчитается</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Пожароопасность</td><td>да</td><td>есть ряд за 3 года</td><td>по формуле</td></tr>
+            <tr><td>Погодные условия</td><td>да</td><td>есть ряд за 3 года</td><td>по формуле</td></tr>
+            <tr><td>Затопление</td><td>да</td><td>есть ряд за 3 года</td><td>по формуле</td></tr>
+            <tr><td>Эрозия</td><td>да</td><td>есть обмеры</td><td>по формуле</td></tr>
+            <tr><td>Почвенный и растительный покров</td><td>да</td><td>есть обмеры площадок</td><td>по формуле</td></tr>
+            <tr><td>Водные объекты</td><td>нет</td><td>на объектах расчёта нет поверхностных вод</td><td>не входит в произведение</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

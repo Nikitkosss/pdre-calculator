@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Пляж — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a href="02-dashboard.html">Обзор</a>
+        <a class="active" href="03-objects.html">Туристские объекты</a>
+        <a href="06-park-data.html">Данные года</a>
+        <a href="07-wizard.html">Расчёты</a>
+        <a href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Пляж «Тихая губа»</h1>
+          <p class="lead">Площадной объект. Базовая ёмкость считается по площади, норме на человека и сменам посетителей.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="03-objects.html">К реестру</a>
+          <button class="btn primary">Сохранить</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Карточка объекта</h2>
+          <div class="form-grid">
+            <div>
+              <label>Название</label>
+              <input value="Пляж «Тихая губа»">
+            </div>
+            <div>
+              <label>Функциональная зона</label>
+              <select><option>Рекреационная</option></select>
+            </div>
+            <div>
+              <label>Тип по таблице норм площади</label>
+              <select><option>Оборудованный песчаный пляж</option></select>
+              <div class="help">Норма An = 9 м² пляжной полосы.</div>
+            </div>
+            <div>
+              <label>Сезон для коэффициента площади</label>
+              <select><option>Лето</option></select>
+            </div>
+            <div>
+              <label>Площадь, м²</label>
+              <input value="900">
+            </div>
+            <div>
+              <label>Источник измерения</label>
+              <input value="Паспорт объекта, обмер 14.05.2025">
+            </div>
+            <div>
+              <label>Часы доступности в сутки</label>
+              <input value="10">
+            </div>
+            <div>
+              <label>Среднее время пребывания, часы</label>
+              <input value="2">
+            </div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h2>Как система поняла объект</h2>
+            <p>Площадной объект в рекреационной зоне. Для лета зональный и сезонный коэффициенты равны 1, поэтому площадь на одного посетителя остаётся 9 м².</p>
+            <div class="formula">Au = 9 × 1 × 1 = 9 м²<br>Rf = 10 / 2 = 5<br>BCC за сутки = (900 / 9) × 5 × 1 = 500</div>
+          </div>
+          <div class="note">Если объект перенести в заповедную зону, ёмкость станет 0. Делить площадь на нулевую норму система не будет.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

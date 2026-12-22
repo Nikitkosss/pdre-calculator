@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Мастер расчёта — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a href="02-dashboard.html">Обзор</a>
+        <a href="03-objects.html">Туристские объекты</a>
+        <a href="06-park-data.html">Данные года</a>
+        <a class="active" href="07-wizard.html">Расчёты</a>
+        <a href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Новый расчёт</h1>
+          <p class="lead">Один расчёт — одна единица времени и один сезон. Иначе сумму по парку нельзя прочитать.</p>
+        </div>
+      </div>
+
+      <div class="wizard">
+        <span class="current">1. Период</span>
+        <span>2. Объекты</span>
+        <span>3. Проверка</span>
+        <span>4. Черновик</span>
+      </div>
+
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label>Год расчёта</label>
+            <input value="2026">
+          </div>
+          <div>
+            <label>Редакция методики</label>
+            <select>
+              <option>ПП № 1811 + приказ № 688, действует с 21.02.2026</option>
+            </select>
+          </div>
+          <div>
+            <label>Единица времени</label>
+            <select>
+              <option>Сутки</option>
+              <option>Сезон</option>
+              <option>Год</option>
+            </select>
+          </div>
+          <div>
+            <label>Сезон</label>
+            <select>
+              <option>Лето</option>
+            </select>
+          </div>
+          <div>
+            <label>Число дней в единице времени</label>
+            <input value="1">
+          </div>
+          <div>
+            <label>Назначение</label>
+            <select>
+              <option>Черновик для внутренней проверки</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section card">
+        <h2>Объекты этого расчёта</h2>
+        <table>
+          <thead>
+            <tr><th></th><th>Объект</th><th>Готовность</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>да</td><td>Пляж «Тихая губа»</td><td><span class="badge ok">данные полные</span></td></tr>
+            <tr><td>да</td><td>Тропа к маяку</td><td><span class="badge ok">данные полные</span></td></tr>
+            <tr><td>нет</td><td>Смотровая в заповедной зоне</td><td><span class="badge neutral">ёмкость будет 0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section actions">
+        <a class="btn" href="02-dashboard.html">Отмена</a>
+        <a class="btn primary" href="08-result.html">Посчитать черновик</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Маршрут — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a href="02-dashboard.html">Обзор</a>
+        <a class="active" href="03-objects.html">Туристские объекты</a>
+        <a href="06-park-data.html">Данные года</a>
+        <a href="07-wizard.html">Расчёты</a>
+        <a href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Тропа к маяку</h1>
+          <p class="lead">Линейный объект. Режим доступа выбирает формулу: свободный вход, закрытие в фиксированные часы или автономный многодневный маршрут.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="03-objects.html">К реестру</a>
+          <button class="btn primary">Сохранить</button>
+        </div>
+      </div>
+
+      <div class="card section" style="margin-top:0">
+        <div class="form-grid">
+          <div>
+            <label>Режим маршрута</label>
+            <select>
+              <option>Без ограничения времени посещения</option>
+              <option>Вход и выход закрываются в установленные часы</option>
+              <option>Автономный многодневный маршрут</option>
+            </select>
+          </div>
+          <div>
+            <label>Средний размер группы с сопровождающими</label>
+            <input value="10">
+          </div>
+          <div>
+            <label>Световой день / часы доступа</label>
+            <input value="10">
+          </div>
+          <div>
+            <label>Дней пребывания на маршруте</label>
+            <input value="1">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Дневные участки</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Участок</th>
+              <th>Длина, км</th>
+              <th>Интервал групп, км</th>
+              <th>Время прохождения, ч</th>
+              <th>Источник</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Посёлок — маяк</td>
+              <td>6,0</td>
+              <td>0,5</td>
+              <td>3,0</td>
+              <td>Паспорт маршрута, 2024</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section card">
+        <h2>Базовая ёмкость за сутки</h2>
+        <div class="formula">BCC = (6 / 0,5) × (10 / 3) × 10 × (1 / 1) = 400</div>
+        <p class="help">На тропе одновременно помещается 12 групп. За световой день участок пропускает около 3,3 таких состава. При группе 10 человек это 400 посетителей.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Объекты — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a href="02-dashboard.html">Обзор</a>
+        <a class="active" href="03-objects.html">Туристские объекты</a>
+        <a href="06-park-data.html">Данные года</a>
+        <a href="07-wizard.html">Расчёты</a>
+        <a href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Туристские объекты</h1>
+          <p class="lead">Класс объекта выбирает формулу базовой ёмкости. Сотруднику не нужно помнить номер формулы.</p>
+        </div>
+        <div class="actions">
+          <button class="btn">Добавить площадной объект</button>
+          <button class="btn primary">Добавить маршрут</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Объект</th>
+            <th>Класс</th>
+            <th>Зона</th>
+            <th>Режим</th>
+            <th>Измерение</th>
+            <th>Последняя RCC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="04-areal-object.html">Пляж «Тихая губа»</a></td>
+            <td>площадной</td>
+            <td>рекреационная</td>
+            <td>свободное посещение</td>
+            <td>900 м², паспорт 2025</td>
+            <td>262 чел./сутки</td>
+          </tr>
+          <tr>
+            <td><a href="05-route.html">Тропа к маяку</a></td>
+            <td>линейный</td>
+            <td>рекреационная</td>
+            <td>без ограничения времени</td>
+            <td>6,0 км, трек 2024</td>
+            <td>209 чел./сутки</td>
+          </tr>
+          <tr>
+            <td>Визит-центр</td>
+            <td>площадной</td>
+            <td>рекреационная</td>
+            <td>по часам работы</td>
+            <td>420 м²</td>
+            <td>в черновике</td>
+          </tr>
+          <tr>
+            <td>Автономный маршрут «Два мыса»</td>
+            <td>линейный</td>
+            <td>особо охраняемая</td>
+            <td>автономный, 2 дня</td>
+            <td>2 участка</td>
+            <td>не считался</td>
+          </tr>
+          <tr>
+            <td>Смотровая в заповедной зоне</td>
+            <td>площадной</td>
+            <td>заповедная</td>
+            <td>туризм не ведётся</td>
+            <td>—</td>
+            <td>0</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

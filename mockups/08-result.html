@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Результат — калькулятор ПДРЕ</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="mock-banner">Мокап. Учебный парк, вымышленные числа.</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Калькулятор ПДРЕ</div>
+      <div class="park-name">НП «Северный берег»</div>
+      <nav class="nav">
+        <a href="02-dashboard.html">Обзор</a>
+        <a href="03-objects.html">Туристские объекты</a>
+        <a href="06-park-data.html">Данные года</a>
+        <a class="active" href="07-wizard.html">Расчёты</a>
+        <a href="09-report.html">Отчёты</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Черновик расчёта</h1>
+          <p class="lead">Сутки, лето 2026. Редакция: ПП № 1811 и приказ № 688.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="09-report.html">Открыть отчёт</a>
+          <button class="btn primary">Отправить методисту</button>
+        </div>
+      </div>
+
+      <div class="chain">
+        <div class="card"><div class="label">Базовая ёмкость</div><div class="value">900</div></div>
+        <div class="card"><div class="label">После коэффициентов</div><div class="value">786</div></div>
+        <div class="card"><div class="label">Управленческая ёмкость</div><div class="value">0,60</div></div>
+        <div class="card"><div class="label">ПДРЕ парка</div><div class="value">471</div></div>
+      </div>
+
+      <div class="section">
+        <table>
+          <thead>
+            <tr>
+              <th>Объект</th>
+              <th>BCC</th>
+              <th>Π Cf</th>
+              <th>PCC</th>
+              <th>MC</th>
+              <th>RCC</th>
+              <th>В сумме</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Пляж «Тихая губа»</td>
+              <td>500</td>
+              <td>0,874</td>
+              <td>437</td>
+              <td>0,60</td>
+              <td>262</td>
+              <td>да</td>
+            </tr>
+            <tr>
+              <td>Тропа к маяку</td>
+              <td>400</td>
+              <td>0,874</td>
+              <td>349</td>
+              <td>0,60</td>
+              <td>209</td>
+              <td>да</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section grid-2">
+        <div class="card">
+          <h2>Пляж «Тихая губа»: откуда 262</h2>
+          <div class="formula">BCC = (900 / 9) × (10 / 2) × 1 = 500<br>PCC = floor(500 × 0,92 × 0,95) = 437<br>RCC = floor(437 × 0,60) = 262</div>
+        </div>
+        <div class="stack">
+          <div class="note">Экологический коэффициент 0,92, социальный 0,95. Раскрытие строки показывает исходные ряды, из которых они сложились.</div>
+          <div class="note">Перед утверждением методист подтверждает, что пляж и тропа учитываются как разные потоки и не суммируются дважды.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
